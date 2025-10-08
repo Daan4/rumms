@@ -34,3 +34,9 @@ pub enum ProgramInvocationState {
 pub enum AccessMethod {
     Public,
 }
+
+pub enum ReferenceType {
+    Named,
+    Unnamed,
+    Scattered,
+}

@@ -57,24 +57,125 @@ impl Rename for VMD {
 
 pub struct UnnamedVariable {
     address: Address,
-    mms_deletable: bool, // always false
+    deletable: bool, // always false
     access_method: AccessMethod, // always public
     type_description: TypeDescription,
 }
 
+impl Read for UnnamedVariable {
+
+}
+
+impl Write for UnnamedVariable {
+
+}
+
+impl InformationReport for UnnamedVariable {
+
+}
+
+impl GetVariableAccessAttributes for UnnamedVariable {
+
+}
+
 pub struct NamedVariable {
+    name: ObjectIdentifier,
+    deletable: bool, 
+    type_description: TypeDescription,
+    access_method: AccessMethod,
+    address: Address,
+}
+
+impl Read for NamedVariable {
+
+}
+
+impl Write for NamedVariable {
+
+}
+
+impl DefineNamedVariable for NamedVariable {
+
+}
+
+impl GetVariableAccessAttributes for NamedVariable {
+
+}
+
+impl DeleteVariableAccess for NamedVariable {
 
 }
 
 pub struct ScatteredAccess {
-
+    name: ObjectIdentifier,
+    deletable: bool,
+    components: Vec<ScatteredAccess>,
+    reference_type: ReferenceType,
+    references: Vec<Address>,
+    component_names: Vec<ObjectIdentifier>,
+    access_methods: Vec<AccessMethod>,
 }
 
 pub struct NamedVariableList {
+    name: ObjectIdentifier,
+    deletable: bool,
+    variables: Vec<NamedVariable>,
+    reference_type: ReferenceType,
+    references: Vec<Address>,
+    access_methods: Vec<AccessMethod>,
+}
+
+impl Read for NamedVariableList {
+
+}
+
+impl Write for NamedVariableList {
+
+}
+
+impl InformationReport for NamedVariableList {
+
+}
+
+impl DefineNamedVariableList for NamedVariableList {
+
+}
+
+impl GetNamedVariableListAttributes for NamedVariableList {
+
+}   
+
+impl DeleteNamedVariableList for NamedVariableList {
 
 }
 
 pub struct NamedType {
+    name: ObjectIdentifier,
+    deletable: bool,
+    type_description: TypeDescription,
+}
+
+impl DefineNamedType for NamedType {
+    
+}
+
+impl GetNamedTypeAttributes for NamedType {
+
+}
+
+impl Read for NamedType {
+
+}
+
+impl Write for NamedType {
+
+}
+
+impl DefineScatteredAccess for NamedType {
+
+}
+
+impl DefineNamedVariableList for NamedType {
 
 }
 
@@ -92,7 +193,7 @@ pub struct Domain {
     capabilities: Vec<String>,
     state: DomainState,
     assigned_application_association: String,
-    mms_deletable: bool,
+    deletable: bool,
     sharable: bool,
     content: String,
     subordinate_objects: Vec<String>,
@@ -153,7 +254,7 @@ pub struct ProgramInvocation {
     name: String,
     state: ProgramInvocationState,
     domains: Vec<Domain>,
-    mms_deletable: bool,
+    deletable: bool,
     reusable: bool,
     monitor: bool,
     event_condition_reference: String,

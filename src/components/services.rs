@@ -5,7 +5,7 @@ pub trait Initiate {
     
 }
 
-// Reject fauly request.
+// Reject faulty request.
 pub trait Reject {
 
 }
@@ -54,22 +54,27 @@ pub trait GetCapabilityList {
 
 }
 
+// Read the current value of the real variable from server to client.
 pub trait Read {
 
 }
 
+// Replace the current value of the real variable by the given value.
 pub trait Write {
 
 }
 
+// Like read but without prior request by the client. Spontaneous transmission.
 pub trait InformationReport {
 
 }
 
+// Obtain the attributes of a variable object.
 pub trait GetVariableAccessAttributes {
 
 }
 
+// Create a new named variable object assigned to real data.
 pub trait DefineNamedVariable {
 
 }
@@ -82,26 +87,32 @@ pub trait GetScatteredAccessAttributes {
 
 }
 
+// Delete a named variable object if deletable.
 pub trait DeleteVariableAccess {
 
 }
 
+// Create a new named variable list object.
 pub trait DefineNamedVariableList {
 
 }
 
+// Get the attributes of a named variable list object.
 pub trait GetNamedVariableListAttributes {
 
 }
 
+// Delete a named variable list object if deletable.
 pub trait DeleteNamedVariableList {
 
 }
 
+// Create a new named type object.
 pub trait DefineNamedType {
 
 }
 
+// Get the attributes of a named type object.
 pub trait GetNamedTypeAttributes {
 
 }
@@ -331,26 +342,66 @@ pub trait GetAlarmEnrollmentSummary {
 
 }
 
+// Read one of more entries from a journal.
 pub trait ReadJournal {
 
 }
 
+// Create new journal entries.
 pub trait WriteJournal {
 
 }
 
+// Delete all or some of journal entries.
 pub trait InitializeJournal {
 
 }
 
+// Create a new journal.
 pub trait CreateJournal {
 
 }
 
+// Delete a journal.
 pub trait DeleteJournal {
 
 }
 
 pub trait ReportJournalStatus {
+
+}
+
+// Tell VMD to open a file and prepare it for transfer.
+pub trait FileOpen {
+
+}
+
+// Obtain a segment from an open file.
+pub trait FileRead {
+
+}
+
+// Close a previously opened file.
+pub trait FileClose {
+    
+}
+
+// Obtain a file from the server. This will make the server execute FileOpen, FileRead, and FileClose.
+pub trait ObtainFile {
+
+}
+
+// Rename a file on the server.
+pub trait FileRename {
+
+}
+
+// Delete a file on the server.
+pub trait FileDelete {
+
+}
+
+// Obtain a directory listing from the server.
+pub trait FileDirectory {
 
 }
